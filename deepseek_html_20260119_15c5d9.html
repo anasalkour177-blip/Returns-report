@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير المنتجات التالفة - نسخة قابلة للتعديل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px 30px;
+            border-bottom: 5px solid #e74c3c;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .header-content h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .stats-bar {
+            display: flex;
+            background-color: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 1px solid #eaeaea;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            min-width: 180px;
+        }
+        
+        .stat-box h3 {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        .stat-box .value {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        
+        .stat-box.gstore {
+            border-right: 4px solid #3498db;
+        }
+        
+        .stat-box.tnateesh {
+            border-right: 4px solid #2ecc71;
+        }
+        
+        .stat-box.damaged {
+            border-right: 4px solid #e74c3c;
+        }
+        
+        .controls {
+            padding: 20px 30px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eaeaea;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .filter-group label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        select, input {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: white;
+        }
+        
+        .search-box {
+            position: relative;
+            margin-right: auto;
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+        
+        .search-box input {
+            padding-right: 40px;
+            width: 250px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            padding: 0 10px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        thead {
+            background-color: #2c3e50;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        th {
+            padding: 18px 15px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 15px;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th:last-child {
+            border-left: none;
+        }
+        
+        th i {
+            margin-right: 8px;
+            opacity: 0.7;
+        }
+        
+        th.sortable {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        th.sortable:hover {
+            background-color: #34495e;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s;
+        }
+        
+        tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        tbody tr.editing {
+            background-color: #fffde7;
+        }
+        
+        td {
+            padding: 16px 15px;
+            text-align: right;
+            font-size: 14px;
+        }
+        
+        .order-id {
+            font-weight: 700;
+            color: #2980b9;
+        }
+        
+        .store {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .store.gstore {
+            background-color: #e1f0fa;
+            color: #2980b9;
+        }
+        
+        .store.tnateesh {
+            background-color: #e1f7e9;
+            color: #27ae60;
+        }
+        
+        .error-type {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .details {
+            max-width: 300px;
+        }
+        
+        .action {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .action.exchanged {
+            background-color: #e8f6f3;
+            color: #16a085;
+        }
+        
+        .action.returned {
+            background-color: #fdedec;
+            color: #e74c3c;
+        }
+        
+        .action.replaced {
+            background-color: #fef9e7;
+            color: #f39c12;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .action-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .edit-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .save-btn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .save-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .cancel-btn {
+            background-color: #95a5a6;
+            color: white;
+        }
+        
+        .cancel-btn:hover {
+            background-color: #7f8c8d;
+        }
+        
+        /* نمط نموذج الإضافة */
+        .form-container {
+            padding: 20px 30px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eaeaea;
+            display: none;
+        }
+        
+        .form-container.active {
+            display: block;
+        }
+        
+        .form-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: white;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .footer {
+            padding: 20px 30px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+            background-color: #f8f9fa;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 18px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .import-export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+        }
+        
+        @media (max-width: 992px) {
+            .stats-bar {
+                justify-content: center;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                margin-right: 0;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .header-buttons, .import-export-buttons {
+                flex-wrap: wrap;
+            }
+            
+            th, td {
+                padding: 12px 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stat-box {
+                min-width: 150px;
+            }
+            
+            th, td {
+                font-size: 13px;
+                padding: 10px 8px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-exclamation-triangle"></i> تقرير المنتجات التالفة - نسخة قابلة للتعديل</h1>
+                <p class="subtitle">الفترة من 2026/01/01 إلى 2026/01/16 | إجمالي السجلات: <span id="total-records">26</span></p>
+            </div>
+            <div class="header-buttons">
+                <button class="btn btn-primary" id="add-new-btn">
+                    <i class="fas fa-plus"></i> إضافة سجل جديد
+                </button>
+                <button class="btn btn-success" id="save-data-btn">
+                    <i class="fas fa-save"></i> حفظ البيانات
+                </button>
+            </div>
+        </header>
+        
+        <div class="stats-bar">
+            <div class="stat-box damaged">
+                <h3>إجمالي المنتجات التالفة</h3>
+                <div class="value" id="total-damaged">26</div>
+            </div>
+            <div class="stat-box gstore">
+                <h3>طلبات GstoreQ8</h3>
+                <div class="value" id="gstore-count">21</div>
+            </div>
+            <div class="stat-box tnateesh">
+                <h3>طلبات TnateeshQ8</h3>
+                <div class="value" id="tnateesh-count">5</div>
+            </div>
+            <div class="stat-box">
+                <h3>تم الاسترجاع</h3>
+                <div class="value" id="returned-count">12</div>
+            </div>
+            <div class="stat-box">
+                <h3>تم التبديل</h3>
+                <div class="value" id="exchanged-count">10</div>
+            </div>
+        </div>
+        
+        <!-- نموذج إضافة/تعديل السجلات -->
+        <div class="form-container" id="add-form">
+            <div class="form-title">
+                <i class="fas fa-plus-circle"></i> إضافة سجل جديد
+            </div>
+            <form id="product-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-day">اليوم</label>
+                        <select id="form-day" required>
+                            <option value="">اختر اليوم</option>
+                            <option value="السبت">السبت</option>
+                            <option value="الأحد">الأحد</option>
+                            <option value="الاثنين">الاثنين</option>
+                            <option value="الثلاثاء">الثلاثاء</option>
+                            <option value="الأربعاء">الأربعاء</option>
+                            <option value="الخميس">الخميس</option>
+                            <option value="الجمعة">الجمعة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-date">تاريخ الطلب</label>
+                        <input type="date" id="form-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-store">المتجر</label>
+                        <select id="form-store" required>
+                            <option value="">اختر المتجر</option>
+                            <option value="GstoreQ8">GstoreQ8</option>
+                            <option value="TnateeshQ8">TnateeshQ8</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-order">رقم الطلب</label>
+                        <input type="text" id="form-order" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-error-type">نوع الخطأ</label>
+                        <select id="form-error-type" required>
+                            <option value="تالف من المخزن">تالف من المخزن</option>
+                            <option value="تالف من المورد">تالف من المورد</option>
+                            <option value="مشكلة فنية">مشكلة فنية</option>
+                            <option value="مشكلة في التغليف">مشكلة في التغليف</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-action">الإجراء المتخذ</label>
+                        <select id="form-action" required>
+                            <option value="returned">تم الاسترجاع</option>
+                            <option value="exchanged">تم التبديل</option>
+                            <option value="replaced">تم الاستبدال</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label for="form-details">التفاصيل</label>
+                        <textarea id="form-details" required></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check"></i> حفظ
+                    </button>
+                    <button type="button" class="btn btn-danger" id="cancel-form-btn">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                </div>
+                
+                <input type="hidden" id="form-id" value="">
+            </form>
+        </div>
+        
+        <div class="controls">
+            <div class="filter-group">
+                <label for="store-filter"><i class="fas fa-store"></i> المتجر:</label>
+                <select id="store-filter">
+                    <option value="all">جميع المتاجر</option>
+                    <option value="GstoreQ8">GstoreQ8</option>
+                    <option value="TnateeshQ8">TnateeshQ8</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="action-filter"><i class="fas fa-cogs"></i> الإجراء:</label>
+                <select id="action-filter">
+                    <option value="all">جميع الإجراءات</option>
+                    <option value="returned">تم الاسترجاع</option>
+                    <option value="exchanged">تم التبديل</option>
+                    <option value="replaced">تم الاستبدال</option>
+                </select>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="ابحث في التفاصيل أو رقم الطلب...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="import-export-buttons">
+                <button class="btn btn-warning" id="export-csv-btn">
+                    <i class="fas fa-file-export"></i> تصدير CSV
+                </button>
+                <button class="btn btn-warning" id="import-csv-btn">
+                    <i class="fas fa-file-import"></i> استيراد CSV
+                </button>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table id="damaged-products-table">
+                <thead>
+                    <tr>
+                        <th class="sortable" data-sort="id"># <i class="fas fa-sort"></i></th>
+                        <th class="sortable" data-sort="day">اليوم <i class="fas fa-sort"></i></th>
+                        <th class="sortable" data-sort="date">تاريخ الطلب <i class="fas fa-sort"></i></th>
+                        <th class="sortable" data-sort="store">المتجر <i class="fas fa-sort"></i></th>
+                        <th class="sortable" data-sort="order">رقم الطلب <i class="fas fa-sort"></i></th>
+                        <th>نوع الخطأ</th>
+                        <th>التفاصيل</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- البيانات سيتم إضافتها بواسطة JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <p>تم إنشاء التقرير في <span id="current-date"></span> | يمكنك إضافة، تعديل، وحذف السجلات وحفظ البيانات محليًا على جهازك</p>
+        </div>
+    </div>
+    
+    <!-- نافذة تأكيد الحذف -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> تأكيد الحذف</h3>
+                <button class="close-modal" id="close-delete-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>هل أنت متأكد من حذف هذا السجل؟ هذا الإجراء لا يمكن التراجع عنه.</p>
+                <p><strong>رقم الطلب:</strong> <span id="delete-order-id"></span></p>
+                <p><strong>التفاصيل:</strong> <span id="delete-details"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="confirm-delete-btn">نعم، احذف</button>
+                <button class="btn" id="cancel-delete-btn">إلغاء</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة استيراد CSV -->
+    <div class="modal" id="import-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-import"></i> استيراد بيانات CSV</h3>
+                <button class="close-modal" id="close-import-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>الصيغة المتوقعة للبيانات: (اليوم, تاريخ الطلب, المتجر, رقم الطلب, نوع الخطأ, التفاصيل)</p>
+                <p>يرجى لصق البيانات بصيغة CSV أدناه:</p>
+                <textarea id="csv-data" rows="10" placeholder="مثال:
+الخميس,2026/01/01,TnateeshQ8,552882,تالف من المخزن,وصل فيه مشكلة وتم التبديل / 553793
+السبت,2026/01/03,GstoreQ8,553626,تالف من المخزن,المنتج وصل فيه مشكلة وتم الاسترجاع / 554282"></textarea>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>
+                        <input type="checkbox" id="replace-data" checked>
+                        استبدال البيانات الحالية بالبيانات الجديدة
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" id="confirm-import-btn">استيراد البيانات</button>
+                <button class="btn" id="cancel-import-btn">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المنتجات التالفة - سيتم تحميلها من localStorage إذا وجدت
+        let damagedProducts = [];
+        let filteredData = [];
+        let currentSort = { column: 'id', direction: 'asc' };
+        let nextId = 32; // بداية من الرقم التالي للبيانات الحالية
+        let recordToDelete = null;
+        let isEditing = false;
+
+        // عناصر DOM
+        const tableBody = document.getElementById('table-body');
+        const addForm = document.getElementById('add-form');
+        const productForm = document.getElementById('product-form');
+        const deleteModal = document.getElementById('delete-modal');
+        const importModal = document.getElementById('import-modal');
+        const addNewBtn = document.getElementById('add-new-btn');
+        const cancelFormBtn = document.getElementById('cancel-form-btn');
+        const saveDataBtn = document.getElementById('save-data-btn');
+        const exportCsvBtn = document.getElementById('export-csv-btn');
+        const importCsvBtn = document.getElementById('import-csv-btn');
+        const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+        const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+        const closeDeleteModal = document.getElementById('close-delete-modal');
+        const confirmImportBtn = document.getElementById('confirm-import-btn');
+        const cancelImportBtn = document.getElementById('cancel-import-btn');
+        const closeImportModal = document.getElementById('close-import-modal');
+
+        // تهيئة البيانات
+        function initializeData() {
+            const savedData = localStorage.getItem('damagedProductsData');
+            
+            if (savedData) {
+                // تحميل البيانات المحفوظة
+                damagedProducts = JSON.parse(savedData);
+                
+                // إيجاد أعلى ID لضمان استمرارية الترقيم
+                nextId = damagedProducts.length > 0 ? 
+                    Math.max(...damagedProducts.map(item => item.id)) + 1 : 32;
+            } else {
+                // استخدام البيانات الافتراضية
+                damagedProducts = [
+                    {id: 6, day: "الخميس", date: "2026/01/01", store: "TnateeshQ8", order: "552882", error: "تالف من المخزن", details: "وصل فيه مشكلة وتم التبديل / 553793", action: "exchanged"},
+                    {id: 7, day: "السبت", date: "2026/01/03", store: "GstoreQ8", order: "553626", error: "تالف من المخزن", details: "المنتج وصل فيه مشكلة وتم الاسترجاع / 554282", action: "returned"},
+                    {id: 8, day: "الخميس", date: "2026/01/01", store: "GstoreQ8", order: "550668", error: "تالف من المخزن", details: "وصلت فيها مشكلة من المورد وتم التبديل 554400", action: "exchanged"},
+                    {id: 9, day: "الاثنين", date: "2026/01/05", store: "GstoreQ8", order: "554476", error: "تالف من المخزن", details: "وصل فيه مشكلة وتم الاسترجاع 554823", action: "returned"},
+                    {id: 10, day: "الاثنين", date: "2026/01/05", store: "GstoreQ8", order: "554305", error: "تالف من المخزن", details: "المنتج وصل تالف وتم الاسترجاع", action: "returned"},
+                    {id: 11, day: "الأحد", date: "2026/01/04", store: "GstoreQ8", order: "553892", error: "تالف من المخزن", details: "وصل تالف وتم التبديل / 554085", action: "exchanged"},
+                    {id: 12, day: "الثلاثاء", date: "2026/01/06", store: "GstoreQ8", order: "554848", error: "تالف من المخزن", details: "تم استرجاع 4 حبات لوجود مشكلة بالمنتج / 555012", action: "returned"},
+                    {id: 13, day: "الاثنين", date: "2026/01/05", store: "GstoreQ8", order: "554325", error: "تالف من المخزن", details: "تالف وتم الاسترجاع / 555059", action: "returned"},
+                    {id: 14, day: "الأحد", date: "2026/01/04", store: "GstoreQ8", order: "553928", error: "تالف من المخزن", details: "تم الاسترجاع لوجود خلل فني بالهارد", action: "returned"},
+                    {id: 15, day: "الاثنين", date: "2026/01/05", store: "GstoreQ8", order: "554194", error: "تالف من المخزن", details: "تم الاسترجاع / 554796", action: "returned"},
+                    {id: 16, day: "الأربعاء", date: "2026/01/07", store: "GstoreQ8", order: "555115", error: "تالف من المخزن", details: "تم تبديل 3 حبات لوجود تلف فيهم / 555470", action: "exchanged"},
+                    {id: 17, day: "الخميس", date: "2026/01/08", store: "TnateeshQ8", order: "555319", error: "تالف من المخزن", details: "تم الاستبدال والمعالجة", action: "replaced"},
+                    {id: 18, day: "الاثنين", date: "2026/01/05", store: "GstoreQ8", order: "554304", error: "تالف من المخزن", details: "وصل تالف وتم الاستبدال", action: "replaced"},
+                    {id: 19, day: "السبت", date: "2026/01/10", store: "GstoreQ8", order: "555971", error: "تالف من المخزن", details: "وصل تالف وتم التبديل / 555990", action: "exchanged"},
+                    {id: 20, day: "الخميس", date: "2026/01/01", store: "GstoreQ8", order: "553119", error: "تالف من المخزن", details: "وصل فيه مشكلة وتم التبديل / 555902", action: "exchanged"},
+                    {id: 21, day: "الأربعاء", date: "2026/01/07", store: "GstoreQ8", order: "554900", error: "تالف من المخزن", details: "تم الاستبدال / 555970", action: "replaced"},
+                    {id: 22, day: "السبت", date: "2026/01/10", store: "GstoreQ8", order: "555986", error: "تالف من المخزن", details: "تم التبديل / 555986", action: "exchanged"},
+                    {id: 23, day: "السبت", date: "2026/01/10", store: "GstoreQ8", order: "555912", error: "تالف من المخزن", details: "تم الاسترجاع / 556143", action: "returned"},
+                    {id: 24, day: "الاثنين", date: "2026/01/12", store: "TnateeshQ8", order: "556577", error: "تالف من المخزن", details: "تالف من المخزن MD16R-53 / تم الاسترجاع 556997", action: "returned"},
+                    {id: 25, day: "الخميس", date: "2026/01/08", store: "TnateeshQ8", order: "555462", error: "تالف من المخزن", details: "تم الاسترجاع لوجود مشكلة بالمنتج 131548", action: "returned"},
+                    {id: 26, day: "الثلاثاء", date: "2026/01/13", store: "TnateeshQ8", order: "556954", error: "تالف من المخزن", details: "المنتج Mx-9054 وصل مستخدم وتم الاسترجاع", action: "returned"},
+                    {id: 27, day: "الثلاثاء", date: "2026/01/13", store: "GstoreQ8", order: "556865", error: "تالف من المخزن", details: "المنتج 200788-C وصل مكسور وتم التبديل", action: "exchanged"},
+                    {id: 28, day: "الثلاثاء", date: "2026/01/13", store: "GstoreQ8", order: "556982", error: "تالف من المخزن", details: "المنتج وصل فيه نقر بسيط 1_G10429 وتم الاسترجاع", action: "returned"},
+                    {id: 29, day: "الأربعاء", date: "2026/01/14", store: "GstoreQ8", order: "556742", error: "تالف من المخزن", details: "الكرسي 201708_1 وصل فيه مشكلة وتم التبديل", action: "exchanged"},
+                    {id: 30, day: "الجمعة", date: "2026/01/16", store: "GstoreQ8", order: "557720", error: "تالف من المخزن", details: "الجهاز وصل مستخدم ومشقوق الكرتون والكتالوج والتغليف ومنزوع", action: "returned"},
+                    {id: 31, day: "الأربعاء", date: "2026/01/14", store: "GstoreQ8", order: "557311", error: "تالف من المخزن", details: "وصل مكسور وتم الاستبدال 1_C-201099", action: "replaced"}
+                ];
+                
+                nextId = 32;
+            }
+            
+            filteredData = [...damagedProducts];
+            updateStats();
+            filterData();
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            const total = damagedProducts.length;
+            const gstoreCount = damagedProducts.filter(item => item.store === 'GstoreQ8').length;
+            const tnateeshCount = damagedProducts.filter(item => item.store === 'TnateeshQ8').length;
+            const returnedCount = damagedProducts.filter(item => item.action === 'returned').length;
+            const exchangedCount = damagedProducts.filter(item => item.action === 'exchanged').length;
+            
+            document.getElementById('total-damaged').textContent = total;
+            document.getElementById('gstore-count').textContent = gstoreCount;
+            document.getElementById('tnateesh-count').textContent = tnateeshCount;
+            document.getElementById('returned-count').textContent = returnedCount;
+            document.getElementById('exchanged-count').textContent = exchangedCount;
+            document.getElementById('total-records').textContent = total;
+        }
+
+        // عرض البيانات في الجدول
+        function renderTable(data) {
+            tableBody.innerHTML = '';
+            
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                
+                // تحديد فئة الإجراء
+                let actionClass = '';
+                let actionText = '';
+                if (item.action === 'exchanged') {
+                    actionClass = 'exchanged';
+                    actionText = 'تم التبديل';
+                } else if (item.action === 'returned') {
+                    actionClass = 'returned';
+                    actionText = 'تم الاسترجاع';
+                } else if (item.action === 'replaced') {
+                    actionClass = 'replaced';
+                    actionText = 'تم الاستبدال';
+                }
+                
+                row.innerHTML = `
+                    <td>${item.id}</td>
+                    <td>${item.day}</td>
+                    <td>${item.date}</td>
+                    <td><span class="store ${item.store === 'GstoreQ8' ? 'gstore' : 'tnateesh'}">${item.store}</span></td>
+                    <td><span class="order-id">${item.order}</span></td>
+                    <td><span class="error-type">${item.error}</span></td>
+                    <td class="details">
+                        ${item.details}
+                        <span class="action ${actionClass}">${actionText}</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn edit-btn" data-id="${item.id}">
+                                <i class="fas fa-edit"></i> تعديل
+                            </button>
+                            <button class="action-btn delete-btn" data-id="${item.id}">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // إضافة مستمعي الأحداث لأزرار التعديل والحذف
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', () => editRecord(parseInt(btn.dataset.id)));
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', () => showDeleteModal(parseInt(btn.dataset.id)));
+            });
+        }
+
+        // فرز البيانات
+        function sortData(column, direction) {
+            filteredData.sort((a, b) => {
+                let aValue = a[column];
+                let bValue = b[column];
+                
+                if (column === 'id' || column === 'order') {
+                    aValue = parseInt(aValue);
+                    bValue = parseInt(bValue);
+                } else if (column === 'date') {
+                    aValue = new Date(aValue);
+                    bValue = new Date(bValue);
+                }
+                
+                if (direction === 'asc') {
+                    return aValue > bValue ? 1 : -1;
+                } else {
+                    return aValue < bValue ? 1 : -1;
+                }
+            });
+        }
+
+        // تصفية البيانات
+        function filterData() {
+            const storeFilter = document.getElementById('store-filter').value;
+            const actionFilter = document.getElementById('action-filter').value;
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            
+            filteredData = damagedProducts.filter(item => {
+                if (storeFilter !== 'all' && item.store !== storeFilter) {
+                    return false;
+                }
+                
+                if (actionFilter !== 'all' && item.action !== actionFilter) {
+                    return false;
+                }
+                
+                if (searchTerm && !item.details.toLowerCase().includes(searchTerm) && 
+                    !item.order.includes(searchTerm) && !item.error.toLowerCase().includes(searchTerm)) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            sortData(currentSort.column, currentSort.direction);
+            renderTable(filteredData);
+        }
+
+        // إظهار نموذج الإضافة
+        function showAddForm() {
+            isEditing = false;
+            addForm.classList.add('active');
+            productForm.reset();
+            document.getElementById('form-id').value = '';
+            document.getElementById('form-date').value = new Date().toISOString().split('T')[0];
+            
+            // تمرير التركيز إلى أول حقل
+            document.getElementById('form-day').focus();
+        }
+
+        // إخفاء نموذج الإضافة
+        function hideAddForm() {
+            addForm.classList.remove('active');
+            isEditing = false;
+        }
+
+        // تحرير سجل
+        function editRecord(id) {
+            const record = damagedProducts.find(item => item.id === id);
+            if (!record) return;
+            
+            isEditing = true;
+            addForm.classList.add('active');
+            
+            // تعبئة النموذج بالبيانات
+            document.getElementById('form-id').value = record.id;
+            document.getElementById('form-day').value = record.day;
+            document.getElementById('form-date').value = record.date;
+            document.getElementById('form-store').value = record.store;
+            document.getElementById('form-order').value = record.order;
+            document.getElementById('form-error-type').value = record.error;
+            document.getElementById('form-action').value = record.action;
+            document.getElementById('form-details').value = record.details;
+            
+            // تغيير عنوان النموذج
+            document.querySelector('.form-title').innerHTML = '<i class="fas fa-edit"></i> تعديل السجل';
+            
+            // تمرير التركيز إلى أول حقل
+            document.getElementById('form-day').focus();
+        }
+
+        // حفظ السجل (إضافة أو تعديل)
+        function saveRecord(formData) {
+            const id = parseInt(formData.id) || nextId++;
+            
+            const record = {
+                id: id,
+                day: formData.day,
+                date: formData.date,
+                store: formData.store,
+                order: formData.order,
+                error: formData.errorType,
+                details: formData.details,
+                action: formData.action
+            };
+            
+            if (formData.id) {
+                // تعديل سجل موجود
+                const index = damagedProducts.findIndex(item => item.id === id);
+                if (index !== -1) {
+                    damagedProducts[index] = record;
+                }
+            } else {
+                // إضافة سجل جديد
+                damagedProducts.push(record);
+            }
+            
+            // حفظ البيانات في localStorage
+            saveToLocalStorage();
+            
+            // تحديث العرض
+            updateStats();
+            filterData();
+            hideAddForm();
+            
+            // إظهار رسالة نجاح
+            alert(isEditing ? 'تم تعديل السجل بنجاح!' : 'تم إضافة السجل بنجاح!');
+        }
+
+        // إظهار نافذة تأكيد الحذف
+        function showDeleteModal(id) {
+            const record = damagedProducts.find(item => item.id === id);
+            if (!record) return;
+            
+            recordToDelete = id;
+            document.getElementById('delete-order-id').textContent = record.order;
+            document.getElementById('delete-details').textContent = record.details.substring(0, 50) + '...';
+            deleteModal.classList.add('active');
+        }
+
+        // إخفاء نافذة تأكيد الحذف
+        function hideDeleteModal() {
+            deleteModal.classList.remove('active');
+            recordToDelete = null;
+        }
+
+        // حذف سجل
+        function deleteRecord() {
+            if (!recordToDelete) return;
+            
+            const index = damagedProducts.findIndex(item => item.id === recordToDelete);
+            if (index !== -1) {
+                damagedProducts.splice(index, 1);
+                
+                // حفظ البيانات في localStorage
+                saveToLocalStorage();
+                
+                // تحديث العرض
+                updateStats();
+                filterData();
+                
+                alert('تم حذف السجل بنجاح!');
+            }
+            
+            hideDeleteModal();
+        }
+
+        // حفظ البيانات في localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('damagedProductsData', JSON.stringify(damagedProducts));
+            alert('تم حفظ البيانات بنجاح!');
+        }
+
+        // تصدير البيانات بصيغة CSV
+        function exportToCSV() {
+            const headers = ['#', 'اليوم', 'تاريخ الطلب', 'المتجر', 'رقم الطلب', 'نوع الخطأ', 'التفاصيل'];
+            const csvContent = [
+                headers.join(','),
+                ...damagedProducts.map(item => [
+                    item.id,
+                    item.day,
+                    item.date,
+                    item.store,
+                    item.order,
+                    item.error,
+                    `"${item.details.replace(/"/g, '""')}"`
+                ].join(','))
+            ].join('\n');
+            
+            const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `منتجات_تالفة_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // استيراد البيانات من CSV
+        function importFromCSV() {
+            const csvData = document.getElementById('csv-data').value.trim();
+            if (!csvData) {
+                alert('يرجى إدخال بيانات CSV');
+                return;
+            }
+            
+            const lines = csvData.split('\n');
+            const newData = [];
+            
+            lines.forEach(line => {
+                const trimmedLine = line.trim();
+                if (!trimmedLine) return;
+                
+                // تقسيم السطر مع مراعاة أن الحقل الأخير (التفاصيل) قد يحتوي على فواصل
+                const parts = [];
+                let currentPart = '';
+                let inQuotes = false;
+                
+                for (let i = 0; i < trimmedLine.length; i++) {
+                    const char = trimmedLine[i];
+                    
+                    if (char === '"') {
+                        inQuotes = !inQuotes;
+                    } else if (char === ',' && !inQuotes) {
+                        parts.push(currentPart.trim());
+                        currentPart = '';
+                    } else {
+                        currentPart += char;
+                    }
+                }
+                
+                parts.push(currentPart.trim());
+                
+                // إزالة علامات الاقتباس من الحقول
+                const cleanParts = parts.map(part => 
+                    part.startsWith('"') && part.endsWith('"') ? 
+                    part.substring(1, part.length - 1) : part
+                );
+                
+                if (cleanParts.length >= 6) {
+                    const newId = nextId++;
+                    const day = cleanParts[0];
+                    const date = cleanParts[1];
+                    const store = cleanParts[2];
+                    const order = cleanParts[3];
+                    const error = cleanParts[4];
+                    const details = cleanParts[5];
+                    
+                    // تحديد الإجراء بناءً على التفاصيل
+                    let action = 'returned';
+                    if (details.includes('تم التبديل') || details.includes('تبديل')) {
+                        action = 'exchanged';
+                    } else if (details.includes('تم الاستبدال') || details.includes('استبدال')) {
+                        action = 'replaced';
+                    }
+                    
+                    newData.push({
+                        id: newId,
+                        day: day,
+                        date: date,
+                        store: store,
+                        order: order,
+                        error: error,
+                        details: details,
+                        action: action
+                    });
+                }
+            });
+            
+            if (newData.length === 0) {
+                alert('لم يتم استيراد أي بيانات. يرجى التحقق من صيغة البيانات.');
+                return;
+            }
+            
+            if (document.getElementById('replace-data').checked) {
+                // استبدال البيانات الحالية
+                damagedProducts = newData;
+                nextId = damagedProducts.length > 0 ? 
+                    Math.max(...damagedProducts.map(item => item.id)) + 1 : 1;
+            } else {
+                // إضافة البيانات الجديدة إلى البيانات الحالية
+                damagedProducts.push(...newData);
+            }
+            
+            // حفظ البيانات في localStorage
+            saveToLocalStorage();
+            
+            // تحديث العرض
+            updateStats();
+            filterData();
+            
+            // إغلاق النافذة
+            hideImportModal();
+            
+            alert(`تم استيراد ${newData.length} سجل بنجاح!`);
+        }
+
+        // إظهار نافذة الاستيراد
+        function showImportModal() {
+            importModal.classList.add('active');
+            document.getElementById('csv-data').focus();
+        }
+
+        // إخفاء نافذة الاستيراد
+        function hideImportModal() {
+            importModal.classList.remove('active');
+            document.getElementById('csv-data').value = '';
+        }
+
+        // تهيئة التطبيق
+        function initializeApp() {
+            // عرض التاريخ الحالي
+            document.getElementById('current-date').textContent = new Date().toLocaleDateString('ar-SA');
+            
+            // تحميل البيانات
+            initializeData();
+            
+            // إضافة مستمعي الأحداث للترتيب
+            document.querySelectorAll('.sortable').forEach(header => {
+                header.addEventListener('click', () => {
+                    const column = header.dataset.sort;
+                    
+                    if (currentSort.column === column) {
+                        currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        currentSort.column = column;
+                        currentSort.direction = 'asc';
+                    }
+                    
+                    // تحديث الأيقونات
+                    document.querySelectorAll('.sortable i').forEach(icon => {
+                        icon.className = 'fas fa-sort';
+                    });
+                    
+                    header.querySelector('i').className = currentSort.direction === 'asc' ? 'fas fa-sort-up' : 'fas fa-sort-down';
+                    
+                    // تطبيق الترتيب
+                    sortData(currentSort.column, currentSort.direction);
+                    renderTable(filteredData);
+                });
+            });
+            
+            // إضافة مستمعي الأحداث للتصفية والبحث
+            document.getElementById('store-filter').addEventListener('change', filterData);
+            document.getElementById('action-filter').addEventListener('change', filterData);
+            document.getElementById('search-input').addEventListener('input', filterData);
+            
+            // إضافة مستمعي الأحداث للأزرار
+            addNewBtn.addEventListener('click', showAddForm);
+            cancelFormBtn.addEventListener('click', hideAddForm);
+            saveDataBtn.addEventListener('click', saveToLocalStorage);
+            exportCsvBtn.addEventListener('click', exportToCSV);
+            importCsvBtn.addEventListener('click', showImportModal);
+            
+            // إضافة مستمعي الأحداث للنموذج
+            productForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    id: document.getElementById('form-id').value,
+                    day: document.getElementById('form-day').value,
+                    date: document.getElementById('form-date').value,
+                    store: document.getElementById('form-store').value,
+                    order: document.getElementById('form-order').value,
+                    errorType: document.getElementById('form-error-type').value,
+                    details: document.getElementById('form-details').value,
+                    action: document.getElementById('form-action').value
+                };
+                
+                saveRecord(formData);
+            });
+            
+            // إضافة مستمعي الأحداث لنافذة الحذف
+            confirmDeleteBtn.addEventListener('click', deleteRecord);
+            cancelDeleteBtn.addEventListener('click', hideDeleteModal);
+            closeDeleteModal.addEventListener('click', hideDeleteModal);
+            
+            // إضافة مستمعي الأحداث لنافذة الاستيراد
+            confirmImportBtn.addEventListener('click', importFromCSV);
+            cancelImportBtn.addEventListener('click', hideImportModal);
+            closeImportModal.addEventListener('click', hideImportModal);
+            
+            // إغلاق النوافذ عند النقر خارجها
+            window.addEventListener('click', (e) => {
+                if (e.target === deleteModal) {
+                    hideDeleteModal();
+                }
+                if (e.target === importModal) {
+                    hideImportModal();
+                }
+            });
+        }
+
+        // تشغيل التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>
